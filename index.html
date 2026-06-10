@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="VillaNova Contadores: estudio contable en Huánuco especializado en contabilidad, tributación, gestión laboral y formalización de empresas." />
+  <title>VillaNova Contadores | Tu crecimiento, nuestro compromiso</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-2: #0b1830;
+      --card: rgba(255,255,255,.08);
+      --card-strong: rgba(255,255,255,.12);
+      --text: #eef4ff;
+      --muted: rgba(238,244,255,.75);
+      --line: rgba(255,255,255,.12);
+      --brand: #d8b15a;
+      --brand-2: #7fb3ff;
+      --success: #2ecc71;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 24px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(216,177,90,.25), transparent 55%),
+        radial-gradient(900px 500px at 100% 10%, rgba(127,179,255,.20), transparent 45%),
+        linear-gradient(180deg, #050b14 0%, #07111f 45%, #0a1424 100%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(18px);
+      background: rgba(5,11,20,.72);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 76px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      overflow: hidden;
+      flex: 0 0 auto;
+      box-shadow: 0 10px 30px rgba(216,177,90,.25);
+      border: 1px solid rgba(216,177,90,.35);
+      background: rgba(255,255,255,.04);
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1rem;
+      letter-spacing: .4px;
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: .86rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      font-size: .95rem;
+      color: var(--muted);
+      transition: .2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--brand), #f1d48d);
+      color: #171717 !important;
+      font-weight: 700;
+      box-shadow: 0 14px 28px rgba(216,177,90,.22);
+    }
+
+    .hero {
+      padding: 72px 0 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .9fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .hero-panel,
+    .section-card,
+    .faq-item,
+    .service-card,
+    .contact-card {
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      border-radius: var(--radius);
+    }
+
+    .hero-copy {
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(216,177,90,.12);
+      border: 1px solid rgba(216,177,90,.22);
+      color: #f7e6b4;
+      font-size: .9rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand);
+      box-shadow: 0 0 0 6px rgba(216,177,90,.14);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 4vw, 4.5rem);
+      line-height: 1.02;
+      letter-spacing: -.04em;
+    }
+
+    .hero-copy p {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 62ch;
+      margin: 18px 0 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 26px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand), #f3dd9f);
+      color: #151515;
+      box-shadow: 0 16px 30px rgba(216,177,90,.20);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,.05);
+      border-color: rgba(255,255,255,.16);
+      color: var(--text);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .stat {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.3rem;
+      color: #fff;
+    }
+
+    .stat span { color: var(--muted); font-size: .92rem; }
+
+    .hero-panel {
+      padding: 26px;
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+
+    .profile-box {
+      padding: 22px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(216,177,90,.16), rgba(255,255,255,.05));
+      border: 1px solid rgba(216,177,90,.18);
+    }
+
+    .profile-box h2 { margin: 0 0 8px; font-size: 1.2rem; }
+    .profile-box p { margin: 0; color: var(--muted); }
+
+    .info-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .info-pill {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .section {
+      padding: 22px 0 10px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+      letter-spacing: -.03em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    .section-card {
+      padding: 26px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .about-text {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .values {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .value-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .value-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(216,177,90,.13);
+      color: #f6e1aa;
+      flex: 0 0 auto;
+      font-weight: 800;
+    }
+
+    .value-item strong { display: block; margin-bottom: 2px; }
+    .value-item span { color: var(--muted); font-size: .95rem; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      padding: 22px;
+      min-height: 100%;
+    }
+
+    .service-card h3 {
+      margin: 12px 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .service-card p, .service-card li {
+      color: var(--muted);
+      margin: 0;
+      font-size: .96rem;
+    }
+
+    .service-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(216,177,90,.22), rgba(127,179,255,.16));
+      border: 1px solid rgba(255,255,255,.10);
+      font-size: 1.4rem;
+    }
+
+    .mini-list {
+      margin: 12px 0 0;
+      padding-left: 18px;
+    }
+
+    .mini-list li { margin: 7px 0; }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .step {
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.09);
+    }
+
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: rgba(216,177,90,.16);
+      color: #f4e5bc;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .step strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .step span { color: var(--muted); font-size: .95rem; }
+
+    .split-banner {
+      padding: 26px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(216,177,90,.22);
+      background: linear-gradient(135deg, rgba(216,177,90,.14), rgba(127,179,255,.10));
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .split-banner strong {
+      display: block;
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .split-banner span { color: var(--muted); }
+
+    .faq-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-item {
+      padding: 20px 22px;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+      outline: none;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item p { margin: 12px 0 0; color: var(--muted); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr .9fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .contact-card {
+      padding: 26px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .contact-item .ico {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(216,177,90,.14);
+      flex: 0 0 auto;
+    }
+
+    .contact-item strong { display: block; margin-bottom: 2px; }
+    .contact-item span { color: var(--muted); font-size: .95rem; }
+
+    .contact-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .map {
+      height: 100%;
+      min-height: 360px;
+      border: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: rgba(255,255,255,.04);
+    }
+
+    footer {
+      padding: 30px 0 40px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 1001;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      background: #25D366;
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 18px 30px rgba(37,211,102,.28);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .badge {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .grid-2,
+      .contact-grid,
+      .services-grid,
+      .process {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+        gap: 14px;
+      }
+
+      .hero { padding-top: 40px; }
+    }
+
+    @media (max-width: 640px) {
+      .hero-copy,
+      .hero-panel,
+      .section-card,
+      .contact-card {
+        padding: 20px;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      h1 { font-size: 2.1rem; }
+      .nav-links { gap: 10px; }
+      .nav-cta { padding: 10px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="VillaNova Contadores inicio">
+        <div class="brand-mark">
+          <!-- Cambia 'logo.png' por el nombre real del archivo de tu logo si es necesario -->
+          <img src="logo.png" alt="Logo de VillaNova Contadores" />
+        </div>
+        <div class="brand-text">
+          <strong>VillaNova Contadores</strong>
+          <span>Huánuco, Perú</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#nosotros">Nosotros</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#contacto" class="nav-cta">Contáctanos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Estudio contable integral en Huánuco</div>
+          <h1>Profesionalismo, solidez y respaldo para hacer crecer tu negocio.</h1>
+          <p>
+            En VillaNova Contadores brindamos soluciones integrales en contabilidad, tributación,
+            gestión laboral y formalización de empresas. Acompañamos a emprendedores, profesionales
+            independientes, MYPES y empresas que buscan orden, cumplimiento y tranquilidad.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/51981488831" target="_blank" rel="noopener">Solicitar asesoría por WhatsApp</a>
+            <a class="btn btn-secondary" href="#servicios">Ver servicios</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>6 áreas</strong>
+              <span>de servicio especializado</span>
+            </div>
+            <div class="stat">
+              <strong>100% enfoque</strong>
+              <span>en cumplimiento y confianza</span>
+            </div>
+            <div class="stat">
+              <strong>Atención cercana</strong>
+              <span>para cada cliente</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <div class="profile-box">
+            <h2>¿Qué nos diferencia?</h2>
+            <p>
+              Atención personalizada, respuesta oportuna y acompañamiento continuo para que tu negocio
+              avance con orden y seguridad.
+            </p>
+          </div>
+
+          <div class="info-list">
+            <div class="info-pill">📍 Huánuco, Perú</div>
+            <div class="info-pill">📱 WhatsApp: 981 488 831</div>
+            <div class="info-pill">✉️ franchescolyv@gmail.com</div>
+            <div class="info-pill">🛡️ Confidencialidad y respaldo profesional</div>
+          </div>
+
+          <div class="badge-row">
+            <span class="badge">Contabilidad general</span>
+            <span class="badge">SUNAT</span>
+            <span class="badge">Planillas</span>
+            <span class="badge">Formalización</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="nosotros" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Quiénes somos</h2>
+            <p>Un estudio contable orientado a acompañarte con soluciones prácticas, claras y oportunas.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="section-card">
+            <p class="about-text">
+              VillaNova Contadores nace con la visión de brindar un servicio contable moderno, confiable y
+              cercano. Nuestro objetivo es ayudarte a mantener tu negocio en orden, cumplir correctamente con
+              tus obligaciones y tomar mejores decisiones financieras.
+            </p>
+            <p class="about-text" style="margin-top: 14px;">
+              Trabajamos con empresas y emprendedores que necesitan un respaldo profesional en cada etapa:
+              desde la formalización inicial, la gestión contable y tributaria, hasta la administración laboral
+              y el cumplimiento ante entidades como SUNAT, OSCE, Ministerio de Trabajo y EsSalud.
+            </p>
+          </div>
+
+          <div class="section-card">
+            <h3 style="margin-top:0">Nuestros valores</h3>
+            <div class="values">
+              <div class="value-item">
+                <div class="value-icon">C</div>
+                <div><strong>Confianza</strong><span>Tratamos la información de tu empresa con seriedad y reserva.</span></div>
+              </div>
+              <div class="value-item">
+                <div class="value-icon">R</div>
+                <div><strong>Responsabilidad</strong><span>Cumplimos con cada proceso dentro de los plazos establecidos.</span></div>
+              </div>
+              <div class="value-item">
+                <div class="value-icon">P</div>
+                <div><strong>Profesionalismo</strong><span>Aplicamos criterios técnicos y actualizados para cada servicio.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Nuestros servicios</h2>
+            <p>Un portafolio completo para cubrir las necesidades contables, tributarias, laborales y empresariales de tu negocio.</p>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon">📊</div>
+            <h3>Contabilidad General</h3>
+            <p>Actualización y supervisión contable para mantener registros confiables y estados financieros claros.</p>
+            <ul class="mini-list">
+              <li>Registro y análisis de operaciones financieras.</li>
+              <li>Elaboración de estados financieros.</li>
+              <li>Control contable ordenado y oportuno.</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🧾</div>
+            <h3>Declaraciones Tributarias</h3>
+            <p>Presentación correcta y puntual de tus declaraciones para evitar contingencias y observaciones.</p>
+            <ul class="mini-list">
+              <li>PDT Renta e IGV.</li>
+              <li>PLAME.</li>
+              <li>Renta Anual, DAOT y fraccionamientos.</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">👨‍💼</div>
+            <h3>Gestión Laboral</h3>
+            <p>Administración laboral con soporte en planillas, contratos y obligaciones del empleador.</p>
+            <ul class="mini-list">
+              <li>Altas y bajas de trabajadores.</li>
+              <li>Contratos laborales.</li>
+              <li>AFP Net, planillas y beneficios sociales.</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">📚</div>
+            <h3>Libros Contables</h3>
+            <p>Mantenimiento y actualización de libros para asegurar orden y cumplimiento formal.</p>
+            <ul class="mini-list">
+              <li>Libros contables manuales.</li>
+              <li>Libros electrónicos.</li>
+              <li>Registro y actualización permanente.</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">💰</div>
+            <h3>Asesoría Tributaria</h3>
+            <p>Orientación especializada para declarar, liquidar impuestos y cumplir con tus obligaciones fiscales.</p>
+            <ul class="mini-list">
+              <li>Declaración y liquidación de impuestos.</li>
+              <li>Orientación tributaria personalizada.</li>
+              <li>Apoyo en cumplimiento fiscal.</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🏢</div>
+            <h3>Trámites Empresariales</h3>
+            <p>Apoyo en formalización, constitución y trámites ante entidades públicas y administrativas.</p>
+            <ul class="mini-list">
+              <li>Constitución y formalización de empresas.</li>
+              <li>Obtención de RUC.</li>
+              <li>Trámites ante SUNAT, OSCE, Ministerio de Trabajo y EsSalud.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="proceso" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Cómo trabajamos</h2>
+            <p>Un proceso simple para que el cliente entienda cómo recibirá atención y seguimiento.</p>
+          </div>
+        </div>
+
+        <div class="process">
+          <div class="step">
+            <div class="step-num">1</div>
+            <strong>Primer contacto</strong>
+            <span>Nos escribes por WhatsApp, correo o formulario y nos cuentas qué necesita tu negocio.</span>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <strong>Diagnóstico</strong>
+            <span>Revisamos tu situación contable, tributaria, laboral o empresarial para orientarte con claridad.</span>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <strong>Propuesta</strong>
+            <span>Te explicamos el servicio recomendado, el alcance del trabajo y el siguiente paso.</span>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <strong>Ejecución y seguimiento</strong>
+            <span>Realizamos el servicio y mantenemos comunicación para asegurar orden, cumplimiento y continuidad.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="split-banner">
+          <div>
+            <strong>Atención personalizada para emprendedores y empresas en crecimiento</strong>
+            <span>En VillaNova Contadores nos enfocamos en soluciones modernas, claras y confiables.</span>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/51981488831" target="_blank" rel="noopener">Hablar ahora</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="preguntas" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Preguntas frecuentes</h2>
+            <p>Respuestas rápidas para ayudar a tus clientes antes de escribirte.</p>
+          </div>
+        </div>
+
+        <div class="faq-grid">
+          <details class="faq-item">
+            <summary>¿Atienden a emprendedores y empresas pequeñas?</summary>
+            <p>Sí. Nuestro servicio está pensado para emprendedores, profesionales independientes, MYPES y empresas que necesitan orden y cumplimiento.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Pueden ayudar con la formalización de una empresa?</summary>
+            <p>Sí. Brindamos asesoría y gestión en formalización, obtención de RUC y trámites para iniciar actividades de manera correcta.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿También realizan declaraciones tributarias y planillas?</summary>
+            <p>Sí. Trabajamos declaraciones tributarias, PLAME, planillas, beneficios sociales y gestión laboral integral.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo se puede solicitar una asesoría?</summary>
+            <p>Puedes comunicarte por WhatsApp, correo o el botón de contacto de la página. Atendemos de forma personalizada según tu necesidad.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Contacto</h2>
+            <p>Comunícate con VillaNova Contadores y recibe atención profesional para tu negocio.</p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3 style="margin-top:0">Datos de contacto</h3>
+            <div class="contact-list">
+              <div class="contact-item">
+                <div class="ico">📱</div>
+                <div><strong>WhatsApp</strong><span>981 488 831</span></div>
+              </div>
+              <div class="contact-item">
+                <div class="ico">✉️</div>
+                <div><strong>Correo electrónico</strong><span>franchescolyv@gmail.com</span></div>
+              </div>
+              <div class="contact-item">
+                <div class="ico">📍</div>
+                <div><strong>Ubicación</strong><span>Huánuco, Perú</span></div>
+              </div>
+            </div>
+
+            <div class="contact-actions">
+              <a class="btn btn-primary" href="https://wa.me/51981488831" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+              <a class="btn btn-secondary" href="mailto:franchescolyv@gmail.com">Enviar correo</a>
+            </div>
+          </div>
+
+          <iframe
+            class="map"
+            title="Ubicación de VillaNova Contadores"
+            src="https://www.google.com/maps?q=Hu%C3%A1nuco%2C%20Per%C3%BA&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong style="color:#fff">VillaNova Contadores</strong> — Tu crecimiento, nuestro compromiso.</p>
+      <p style="margin-top:8px">Soluciones integrales en contabilidad, tributación, gestión laboral y formalización de empresas.</p>
+      <p style="margin-top:8px">© 2026 VillaNova Contadores. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/51981488831" target="_blank" rel="noopener">WhatsApp</a>
+</body>
+</html>
